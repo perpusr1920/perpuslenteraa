@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Perpustakaan Ghibli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">🌿 Ghibli Admin Panel</div>
+        <ul>
+            <li><a href="index.html">Lihat Website</a></li>
+            <li><button id="btn-logout" class="btn" style="display:none; background:#d9534f;">Logout</button></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="login-section">
+            <h2>🔑 Login Admin</h2>
+            <div class="form-group">
+                <label>Email Admin</label>
+                <input type="email" id="login-email" placeholder="admin@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="******">
+            </div>
+            <button id="btn-login" class="btn">Masuk</button>
+        </section>
+
+        <div id="admin-dashboard" style="display: none;">
+            <section>
+                <h2>✍️ Edit Konten Website</h2>
+                <div class="form-group">
+                    <label>Judul Home</label>
+                    <input type="text" id="edit-home-title">
+                </div>
+                <div class="form-group">
+                    <label>Isi Konten Home</label>
+                    <textarea id="edit-home-content" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Tata Tertib</label>
+                    <textarea id="edit-tertib" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Jadwal Kunjungan</label>
+                    <textarea id="edit-jadwal" rows="4"></textarea>
+                </div>
+                <button id="btn-save-konten" class="btn">Simpan Perubahan Teks</button>
+            </section>
+
+            <section>
+                <h2>➕ Tambah E-Book Baru</h2>
+                <div class="form-group">
+                    <label>Judul Buku</label>
+                    <input type="text" id="book-title">
+                </div>
+                <div class="form-group">
+                    <label>Link File E-Book (Google Drive/URL)</label>
+                    <input type="url" id="book-link" placeholder="https://drive.google.com/...">
+                </div>
+                <button id="btn-add-book" class="btn">Tambah Buku</button>
+            </section>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+        import { getDatabase, ref, set, get, push } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        // Gunakan konfigurasi Firebase yang sama dengan index.html
+        const firebaseConfig = {
+            apiKey: "PINDAHKAN_API_KEY_ANDA_DISINI",
+            authDomain: "PROJECT_ID_ANDA.firebaseapp.com",
+            databaseURL: "https://PROJECT_ID_ANDA-default-rtdb.firebaseio.com",
+            projectId: "PROJECT_ID_ANDA",
+            storageBucket: "PROJECT_ID_ANDA.appspot.com",
+            messagingSenderId: "SENDER_ID",
+            appId: "APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getDatabase(app);
+
+        const loginSection = document.getElementById('login-section');
+        const adminDashboard = document.getElementById('admin-dashboard');
+        const btnLogout = document.getElementById('btn-logout');
+
+        // Proteksi Halaman Berbasis State Auth Firebase
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loginSection.style.display = 'none';
+                adminDashboard.style.display = 'block';
+                btnLogout.style.display = 'block';
+                loadCurrentData();
+            } else {
+                loginSection.style.display = 'block';
+                adminDashboard.style.display = 'none';
+                btnLogout.style.display = 'none';
+            }
+        });
+
+        // Aksi Login
+        document.getElementById('btn-login').addEventListener('click', () => {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+            signInWithEmailAndPassword(auth, email, pass).catch(err => alert("Gagal masuk: " + err.message));
+        });
+
+        // Aksi Logout
+        btnLogout.addEventListener('click', () => signOut(auth));
+
+        // Memuat data lama ke dalam form input editor
+        function loadCurrentData() {
+            get(ref(db, 'konten')).then((snapshot) => {
+                const data = snapshot.val();
+                if(data) {
+                    document.getElementById('edit-home-title').value = data.homeTitle || '';
+                    document.getElementById('edit-home-content').value = data.homeContent || '';
+                    document.getElementById('edit-tertib').value = data.tertibContent || '';
+                    document.getElementById('edit-jadwal').value = data.jadwalContent || '';
+                }
+            });
+        }
+
+        // Menyimpan perubahan teks utama
+        document.getElementById('btn-save-konten').addEventListener('click', () => {
+            set(ref(db, 'konten'), {
+                homeTitle: document.getElementById('edit-home-title').value,
+                homeContent: document.getElementById('edit-home-content').value,
+                tertibContent: document.getElementById('edit-tertib').value,
+                jadwalContent: document.getElementById('edit-jadwal').value
+            }).then(() => alert("Konten berhasil diperbarui! 🎉"))
+              .catch(err => alert("Gagal menyimpan: " + err.message));
+        });
+
+        // Menambahkan e-book baru
+        document.getElementById('btn-add-book').addEventListener('click', () => {
+            const judul = document.getElementById('book-title').value;
+            const link = document.getElementById('book-link').value;
+            
+            if(judul && link) {
+                const newBookRef = push(ref(db, 'ebooks'));
+                set(newBookRef, { judul, link }).then(() => {
+                    alert("E-Book berhasil ditambahkan!");
+                    document.getElementById('book-title').value = '';
+                    document.getElementById('book-link').value = '';
+                });
+            } else {
+                alert("Mohon isi semua form e-book!");
+            }
+        });
+    </script>
+</body>
+</html>
