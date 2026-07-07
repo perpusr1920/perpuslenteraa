@@ -1,99 +1,38 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Perpustakaan Ghibli</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+<nav>
+    <div class="logo">🌿 <span>Ghibli Studio Library</span></div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#tertib">Tata Tertib</a></li>
+        <li><a href="#jadwal">Jadwal</a></li>
+        <li><a href="#ebook">E-Book</a></li>
+        <li><a href="admin.html" style="opacity: 0.5;">Admin</a></li>
+    </ul>
+</nav>
 
-    <nav>
-        <div class="logo">🌿 Ghibli Library</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#tertib">Tata Tertib</a></li>
-            <li><a href="#jadwal">Jadwal</a></li>
-            <li><a href="#ebook">E-Book</a></li>
-            <li><a href="admin.html" style="opacity: 0.7;">Admin</a></li>
-        </ul>
-    </nav>
+<div class="container">
+    <!-- Section Home -->
+    <section id="home">
+        <h2 id="view-home-title">Selamat Datang</h2>
+        <p id="view-home-content">Memuat konten...</p>
+    </section>
 
-    <div class="container">
-        <section id="home">
-            <h2 id="view-home-title">Selamat Datang di Perpustakaan Ghibli</h2>
-            <p id="view-home-content">Memuat cerita hangat untuk Anda...</p>
-        </section>
+    <!-- Section Tata Tertib -->
+    <section id="tertib">
+        <h2>Tata Tertib</h2>
+        <p id="view-tertib-content">Memuat peraturan...</p>
+    </section>
 
-        <section id="tertib">
-            <h2>📜 Tata Tertib Perpustakaan</h2>
-            <p id="view-tertib-content">Memuat peraturan...</p>
-        </section>
+    <!-- Section Jadwal Kunjungan -->
+    <section id="jadwal">
+        <h2>Jadwal Kunjungan</h2>
+        <p id="view-jadwal-content">Memuat jadwal...</p>
+    </section>
 
-        <section id="jadwal">
-            <h2>📅 Jadwal Kunjungan</h2>
-            <p id="view-jadwal-content">Memuat jadwal...</p>
-        </section>
-
-        <section id="ebook">
-            <h2>📚 Koleksi E-Book</h2>
-            <div class="ebook-grid" id="view-ebook-container">
-                </div>
-        </section>
-    </div>
-
-    <footer>
-        <p>© 2026 Perpustakaan Tema Ghibli. Dibuat dengan kehangatan.</p>
-    </footer>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
-
-        // Konfigurasi Firebase Anda
-        const firebaseConfig = {
-            apiKey: "PINDAHKAN_API_KEY_ANDA_DISINI",
-            authDomain: "PROJECT_ID_ANDA.firebaseapp.com",
-            databaseURL: "https://PROJECT_ID_ANDA-default-rtdb.firebaseio.com",
-            projectId: "PROJECT_ID_ANDA",
-            storageBucket: "PROJECT_ID_ANDA.appspot.com",
-            messagingSenderId: "SENDER_ID",
-            appId: "APP_ID"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
-        // Ambil data konten teks dari Firebase
-        onValue(ref(db, 'konten'), (snapshot) => {
-            const data = snapshot.val();
-            if(data) {
-                document.getElementById('view-home-title').innerText = data.homeTitle || "Selamat Datang";
-                document.getElementById('view-home-content').innerText = data.homeContent || "";
-                document.getElementById('view-tertib-content').innerHTML = (data.tertibContent || "").replace(/\n/g, '<br>');
-                document.getElementById('view-jadwal-content').innerHTML = (data.jadwalContent || "").replace(/\n/g, '<br>');
-            }
-        });
-
-        // Ambil data e-book
-        onValue(ref(db, 'ebooks'), (snapshot) => {
-            const ebooks = snapshot.val();
-            const container = document.getElementById('view-ebook-container');
-            container.innerHTML = "";
-            if(ebooks) {
-                Object.keys(ebooks).forEach(key => {
-                    const book = ebooks[key];
-                    container.innerHTML += `
-                        <div class="ebook-card">
-                            <h4>${book.judul}</h4>
-                            <a href="${book.link}" target="_blank" class="btn">Baca E-Book</a>
-                        </div>
-                    `;
-                });
-            } else {
-                container.innerHTML = "<p>Belum ada koleksi e-book.</p>";
-            }
-        });
-    </script>
-</body>
-</html>
+    <!-- Section E-Book -->
+    <section id="ebook">
+        <h2>Koleksi E-Book</h2>
+        <div class="ebook-grid" id="view-ebook-container">
+            <!-- Data Ebook otomatis muncul di sini -->
+        </div>
+    </section>
+</div>

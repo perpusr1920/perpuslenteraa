@@ -1,13 +1,16 @@
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Poppins:wght@300;400;600&display=swap');
+/* Google Fonts - Menggunakan font modern & clean */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
-    --ghibli-green: #4A7c59;
-    --ghibli-light-green: #68BB59;
-    --ghibli-cream: #FAF6EE;
-    --ghibli-brown: #634832;
-    --ghibli-sky: #A0C4DF;
-    --text-color: #333;
+    --bg-main: #fcfbfa;       /* Off-white hangat minimalis */
+    --primary: #3a5a40;       /* Sage tua modern */
+    --accent: #a3b18a;        /* Sage muda lembut */
+    --text-main: #2b2d42;     /* Charcoal gelap (lebih lembut dari hitam pekat) */
+    --text-muted: #6c757d;    /* Abu-abu teks sekunder */
+    --card-bg: #ffffff;
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -17,161 +20,237 @@
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background-color: var(--ghibli-cream);
-    color: var(--text-color);
-    line-height: 1.6;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Navigation */
+/* Navbar Modern (Glassmorphism) */
 nav {
-    background-color: var(--ghibli-green);
-    padding: 1rem 2rem;
+    background: rgba(252, 251, 250, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1.25rem 4rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 nav .logo {
-    font-family: 'Comfortaa', cursive;
-    color: white;
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.5px;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 nav ul {
     display: flex;
     list-style: none;
-    gap: 1.5rem;
+    gap: 2.5rem;
 }
 
 nav ul li a {
-    color: white;
+    color: var(--text-main);
     text-decoration: none;
     font-weight: 500;
-    transition: color 0.3s;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    opacity: 0.8;
 }
 
 nav ul li a:hover {
-    color: var(--ghibli-sky);
+    color: var(--primary);
+    opacity: 1;
 }
 
-/* Container & Sections */
+/* Layout Container */
 .container {
-    max-width: 1100px;
-    margin: 2rem auto;
-    padding: 0 1rem;
+    max-width: 1000px;
+    margin: 4rem auto;
+    padding: 0 1.5rem;
 }
 
+/* Section dengan Tampilan Clean */
 section {
-    background: white;
-    padding: 2.5rem;
-    border-radius: 20px;
-    margin-bottom: 2.5rem;
-    box-shadow: 0 8px 20px rgba(99, 72, 50, 0.08);
-    border: 1px solid #EFEAE0;
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: var(--radius-lg);
+    margin-bottom: 3.5rem;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.015);
+    transition: var(--transition);
+}
+
+/* Efek Hero khusus Section Pertama (Home) */
+#home {
+    background: linear-gradient(145deg, #ffffff 0%, #f4f6f0 100%);
+    border: 1px solid rgba(58, 90, 64, 0.05);
 }
 
 h2 {
-    font-family: 'Comfortaa', cursive;
-    color: var(--ghibli-brown);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--primary);
     margin-bottom: 1.5rem;
-    border-bottom: 3px dashed var(--ghibli-light-green);
-    padding-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
-/* E-book Grid */
+/* Text Formatting */
+p {
+    font-size: 1.05rem;
+    color: var(--text-main);
+    line-height: 1.75;
+    font-weight: 400;
+}
+
+/* Minimalist Grid E-book */
 .ebook-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
 .ebook-card {
-    background: var(--ghibli-cream);
-    border: 1px solid #EFEAE0;
-    padding: 1.5rem;
-    border-radius: 15px;
-    text-align: center;
-    transition: transform 0.3s;
+    background: var(--card-bg);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 180px;
+    transition: var(--transition);
 }
 
 .ebook-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(58, 90, 64, 0.06);
+    border-color: var(--accent);
 }
 
 .ebook-card h4 {
-    color: var(--ghibli-brown);
-    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.4;
 }
 
+/* Modern Button UI */
 .btn {
-    display: inline-block;
-    background: var(--ghibli-green);
-    color: white;
-    padding: 0.5rem 1rem;
-    border-radius: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
     text-decoration: none;
     font-size: 0.9rem;
+    font-weight: 500;
     border: none;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: var(--transition);
 }
 
 .btn:hover {
-    background: var(--ghibli-brown);
+    background: #2c4230;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(58, 90, 64, 0.2);
 }
 
-/* Form Admin */
+.ebook-card .btn {
+    background: transparent;
+    color: var(--primary);
+    padding: 0;
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent);
+    border-radius: 0;
+}
+
+.ebook-card .btn:hover {
+    background: transparent;
+    color: #2c4230;
+    border-bottom-color: var(--primary);
+    box-shadow: none;
+    transform: none;
+}
+
+/* Modern Form & Admin UI */
 .form-group {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
 }
 
 label {
     display: block;
+    font-size: 0.85rem;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
     margin-bottom: 0.5rem;
-    color: var(--ghibli-brown);
+    color: var(--text-muted);
 }
 
 input, textarea {
     width: 100%;
-    padding: 0.8rem;
-    border: 2px solid #EFEAE0;
-    border-radius: 10px;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: var(--radius-md);
     font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    transition: var(--transition);
 }
 
 input:focus, textarea:focus {
     outline: none;
-    border-color: var(--ghibli-light-green);
+    background-color: #ffffff;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(58, 90, 64, 0.1);
 }
 
-/* Footer */
+/* Footer Minimalis */
 footer {
     text-align: center;
-    padding: 2rem;
-    color: var(--ghibli-brown);
-    font-size: 0.9rem;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 /* Responsive Mobile (HP) */
 @media (max-width: 768px) {
     nav {
+        padding: 1.25rem 1.5rem;
         flex-direction: column;
         gap: 1rem;
     }
     nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 1rem;
+        gap: 1.25rem;
+    }
+    nav ul li a {
+        font-size: 0.9rem;
+    }
+    .container {
+        margin: 2rem auto;
     }
     section {
-        padding: 1.5rem;
+        padding: 2rem 1.5rem;
+        border-radius: var(--radius-md);
     }
 }
