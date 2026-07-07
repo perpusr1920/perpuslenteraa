@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Kunjungan - Ghibli Kids Library</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">☁️ Ghibli Sky Library</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tertib.html">Tata Tertib</a></li>
+            <li><a href="jadwal.html" class="active">Jadwal</a></li>
+            <li><a href="ebook.html">E-Book</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section>
+            <h2>📅 Hari Petualangan Membaca</h2>
+            <p id="view-jadwal-content">Memuat jadwal kunjungan...</p>
+        </section>
+    </div>
+
+    <footer><p>🌿 Dibuat dengan kehangatan awan biru Ghibli • 2026</p></footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+
+        // Taruh Firebase Config Anda di bawah ini
+        const firebaseConfig = {
+  apiKey: "AIzaSyBglip9WDSBAWaj4T0SlOBT2z_Ou5QNJew",
+  authDomain: "perpus-lentera-ghibli.firebaseapp.com",
+  projectId: "perpus-lentera-ghibli",
+  storageBucket: "perpus-lentera-ghibli.firebasestorage.app",
+  messagingSenderId: "128730452667",
+  appId: "1:128730452667:web:87a0c2c958dd1f8fff8f9e"
+};
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        onValue(ref(db, 'konten'), (snapshot) => {
+            const data = snapshot.val();
+            if(data) {
+                document.getElementById('view-jadwal-content').innerHTML = (data.jadwalContent || "Belum ada jadwal.").replace(/\n/g, '<br>');
+            }
+        });
+    </script>
+</body>
+</html>

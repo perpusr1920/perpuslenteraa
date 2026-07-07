@@ -3,53 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ghibli Studio Library</title>
+    <title>Ghibli Kids Library - Home</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <nav>
-        <div class="logo">🌿 Ghibli Studio Library</div>
+        <div class="logo">☁️ Ghibli Sky Library</div>
         <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#tertib">Tata Tertib</a></li>
-            <li><a href="#jadwal">Jadwal</a></li>
-            <li><a href="#ebook">E-Book</a></li>
-            <li><a href="admin.html" style="opacity: 0.5;">Admin</a></li>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="tertib.html">Tata Tertib</a></li>
+            <li><a href="jadwal.html">Jadwal</a></li>
+            <li><a href="ebook.html">E-Book</a></li>
         </ul>
     </nav>
 
     <div class="container">
-        <section id="home">
-            <h2 id="view-home-title">Selamat Datang</h2>
-            <p id="view-home-content">Memuat konten...</p>
-        </section>
-
-        <section id="tertib">
-            <h2>Tata Tertib</h2>
-            <p id="view-tertib-content">Memuat peraturan...</p>
-        </section>
-
-        <section id="jadwal">
-            <h2>Jadwal Kunjungan</h2>
-            <p id="view-jadwal-content">Memuat jadwal...</p>
-        </section>
-
-        <section id="ebook">
-            <h2>Koleksi E-Book</h2>
-            <div class="ebook-grid" id="view-ebook-container"></div>
+        <section>
+            <h2 id="view-home-title">Selamat Datang Petualang Cilik!</h2>
+            <p id="view-home-content">Memuat cerita seru untukmu...</p>
         </section>
     </div>
 
-    <footer>
-        <p>© 2026 Ghibli Studio Library. Minimalis & Modern.</p>
-    </footer>
+    <footer><p>🌿 Dibuat dengan kehangatan awan biru Ghibli • 2026</p></footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
         import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
 
-        // GANTI BLOK DI BAWAH INI DENGAN CONFIG FIREBASE MILIK ANDA
+        // Taruh Firebase Config Anda di bawah ini
         const firebaseConfig = {
   apiKey: "AIzaSyBglip9WDSBAWaj4T0SlOBT2z_Ou5QNJew",
   authDomain: "perpus-lentera-ghibli.firebaseapp.com",
@@ -59,7 +41,6 @@
   appId: "1:128730452667:web:87a0c2c958dd1f8fff8f9e"
 };
 
-
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
@@ -68,27 +49,6 @@
             if(data) {
                 document.getElementById('view-home-title').innerText = data.homeTitle || "Selamat Datang";
                 document.getElementById('view-home-content').innerHTML = (data.homeContent || "").replace(/\n/g, '<br>');
-                document.getElementById('view-tertib-content').innerHTML = (data.tertibContent || "").replace(/\n/g, '<br>');
-                document.getElementById('view-jadwal-content').innerHTML = (data.jadwalContent || "").replace(/\n/g, '<br>');
-            }
-        });
-
-        onValue(ref(db, 'ebooks'), (snapshot) => {
-            const ebooks = snapshot.val();
-            const container = document.getElementById('view-ebook-container');
-            container.innerHTML = "";
-            if(ebooks) {
-                Object.keys(ebooks).forEach(key => {
-                    const book = ebooks[key];
-                    container.innerHTML += `
-                        <div class="ebook-card">
-                            <h4>${book.judul}</h4>
-                            <a href="${book.link}" target="_blank" class="btn">Baca E-Book</a>
-                        </div>
-                    `;
-                });
-            } else {
-                container.innerHTML = "<p>Belum ada koleksi e-book.</p>";
             }
         });
     </script>
